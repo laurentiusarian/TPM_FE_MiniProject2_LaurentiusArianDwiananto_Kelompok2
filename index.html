@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NavyMart | Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spline+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">N</span><div><strong>NavyMart</strong><small>for seller</small></div></div>
+    <nav><a href="#" class="active"><span>▣</span>Products</a><a href="#"><span>▦</span>Dashboard</a><a href="#"><span>∿</span>Orders</a><a href="#"><span>⚙</span>Settings</a></nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar"><span class="dot"></span>user<span class="avatar">U</span></header>
+    <main>
+      <div class="heading">
+        <div>
+          <p class="eyebrow">STORE MANAGEMENT</p>
+          <h1>Products</h1>
+          <p class="muted">Manage your catalog and keep your inventory up to date.</p>
+        </div>
+        <button type="button" class="btn" onclick="openAdd()">+ Add Product</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" placeholder="⌕ Search products..." aria-label="Search products">
+        <span class="muted">4 products</span>
+      </div>
+      <section class="grid">
+        <article class="card">
+          <div class="thumb"><span class="badge" id="category1">men's clothing</span><span>No image</span></div>
+          <div class="info">
+            <h2 id="name1">Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops</h2>
+            <p class="price" id="price1">$109.95</p>
+            <p class="desc" id="desc1">Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve.</p>
+          </div>
+          <footer>
+            <button type="button" class="link edit" onclick="openEdit(1)">✎ Edit</button>
+            <button type="button" class="link delete" aria-label="Delete product">🗑</button>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="thumb"><span class="badge" id="category2">men's clothing</span><span>No image</span></div>
+          <div class="info">
+            <h2 id="name2">Mens Casual Premium Slim Fit T-Shirts</h2>
+            <p class="price" id="price2">$22.30</p>
+            <p class="desc" id="desc2">Slim-fitting style with contrast raglan long sleeves and a three-button henley placket.</p>
+          </div>
+          <footer>
+            <button type="button" class="link edit" onclick="openEdit(2)">✎ Edit</button>
+            <button type="button" class="link delete" aria-label="Delete product">🗑</button>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="thumb"><span class="badge" id="category3">men's clothing</span><span>No image</span></div>
+          <div class="info">
+            <h2 id="name3">Mens Cotton Jacket</h2>
+            <p class="price" id="price3">$55.99</p>
+            <p class="desc" id="desc3">Great outerwear jacket for spring, autumn and winter, suitable for working and hiking.</p>
+          </div>
+          <footer>
+            <button type="button" class="link edit" onclick="openEdit(3)">✎ Edit</button>
+            <button type="button" class="link delete" aria-label="Delete product">🗑</button>
+          </footer>
+        </article>
+        <article class="card">
+          <div class="thumb"><span class="badge" id="category4">men's clothing</span><span>No image</span></div>
+          <div class="info">
+            <h2 id="name4">Mens Casual Slim Fit</h2>
+            <p class="price" id="price4">$15.99</p>
+            <p class="desc" id="desc4">The color could be slightly different between the screen and in practice.</p>
+          </div>
+          <footer>
+            <button type="button" class="link edit" onclick="openEdit(4)">✎ Edit</button>
+            <button type="button" class="link delete" aria-label="Delete product">🗑</button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <form method="dialog">
+      <div class="modal-head">
+        <div><p class="eyebrow" id="modalEyebrow"></p><h3 id="modalTitle"></h3></div>
+        <button type="button" class="link close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <label>Product name<input id="name" placeholder="e.g. Wireless Earbuds"></label>
+      <div class="row">
+        <label>Price (USD)<input id="price" type="number" step="0.01" min="0"></label>
+        <label>Category<select id="category">
+          <option>electronics</option><option>jewelery</option>
+          <option>men's clothing</option><option>women's clothing</option>
+        </select></label>
+      </div>
+      <label>Image URL<input id="image" type="url" placeholder="https://..."></label>
+      <label>Description<textarea id="description" rows="3" placeholder="Describe this product..."></textarea></label>
+      <div class="actions">
+        <button type="button" class="btn secondary close" onclick="closeModal()">Cancel</button>
+        <button class="btn" id="submitBtn"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
